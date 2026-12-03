@@ -1,28 +1,4 @@
-import type { StudyConfig } from '../types/study';
-
-export const DEFAULT_STUDY_CONFIG: StudyConfig = {
-  url: 'https://script.google.com/macros/s/AKfycbwLgHbKMupz7M7koc4Vh6jUosSYhPnL_-nk2yh8Vxc_a57Cpcauh0SAoPZ4uGduWlvE/exec',
-  sessionSeconds: 480,
-  countMs: 3000,
-  videos: [
-    '3kYy-3TJOGs', 'Oy9Nj6o5PJc', 'uEAI7r5OGto', 'AT3mfKPF5CY',
-    'Oy9Nj6o5PJc', 'uEAI7r5OGto', 'AT3mfKPF5CY',
-    'mw9cpVerHpo', 'mOwln44Vk9o', 'HFwY1IjO-IE', 'Uk91gY5efDo',
-  ],
-};
-
-/**
- * Generates the complete, standalone single-file HTML for GitHub Pages.
- * Both conditions ('control' and 'counter') share 100% identical autoplay,
- * player lifecycle, swipe/scroll-snap, and sound controls; only the top counter differs.
- */
-export function buildStandaloneStudyHtml(config: StudyConfig = DEFAULT_STUDY_CONFIG): string {
-  const escapedUrl = JSON.stringify(config.url);
-  const videosLiteral = config.videos.length
-    ? config.videos.map((v) => `    ${JSON.stringify(v)}`).join(',\n')
-    : `    // "def456UVW_-", ...`;
-
-  return `<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -364,11 +340,13 @@ export function buildStandaloneStudyHtml(config: StudyConfig = DEFAULT_STUDY_CON
 <script>
 /* ============ EINSTELLUNGEN ============ */
 const CFG = {
-  URL: ${escapedUrl},   // /exec-URL der Apps-Script-Web-App
-  SESSION_SECONDS: ${config.sessionSeconds},          // Feed-Dauer, für beide Gruppen gleich
-  COUNT_MS: ${config.countMs},                // Video zählt erst, wenn es >= 3 s im Fokus war
-  VIDEOS: [                      // YouTube-Shorts-IDs (nur der Teil nach /shorts/), mind. 40 Stück
-${videosLiteral}
+  URL: "https://script.google.com/macros/s/AKfycbwLgHbKMupz7M7koc4Vh6jUosSYhPnL_-nk2yh8Vxc_a57Cpcauh0SAoPZ4uGduWlvE/exec",
+  SESSION_SECONDS: 480,          // Feed-Dauer, für beide Gruppen gleich
+  COUNT_MS: 3000,                // Video zählt erst, wenn es >= 3 s im Fokus war
+  VIDEOS: [                      // YouTube-Shorts-IDs
+    "3kYy-3TJOGs", "Oy9Nj6o5PJc", "uEAI7r5OGto", "AT3mfKPF5CY",
+    "Oy9Nj6o5PJc", "uEAI7r5OGto", "AT3mfKPF5CY",
+    "mw9cpVerHpo", "mOwln44Vk9o", "HFwY1IjO-IE", "Uk91gY5efDo"
   ]
 };
 /* Links: .../index.html?c=control   oder   .../index.html?c=counter
@@ -391,44 +369,44 @@ function send(final) {
     .catch(e => { console.error(e); sent = Math.min(sent, start); });
 }
 
-const show = html => { app.innerHTML = \`<div class="shell"><div class="box">\${html}</div></div>\`; window.scrollTo(0,0); };
+const show = html => { app.innerHTML = `<div class="shell"><div class="box">${html}</div></div>`; window.scrollTo(0,0); };
 const formData = f => Object.fromEntries(new FormData(f).entries());
-const likert = (name, text) => \`<div class="q"><p>\${text}</p><div class="likert-labels"><span>stimme gar nicht zu</span><span>stimme voll zu</span></div><div class="scale">\${
-  [1,2,3,4,5,6,7].map(i => \`<label><input type="radio" name="\${name}" value="\${i}" required><span>\${i}</span></label>\`).join("")
-}</div></div>\`;
+const likert = (name, text) => `<div class="q"><p>${text}</p><div class="likert-labels"><span>stimme gar nicht zu</span><span>stimme voll zu</span></div><div class="scale">${
+  [1,2,3,4,5,6,7].map(i => `<label><input type="radio" name="${name}" value="${i}" required><span>${i}</span></label>`).join("")
+}</div></div>`;
 
 /* ============ Screens ============ */
 function intro() {
-  show(\`<h1>Studie zur Nutzung von Kurzvideo-Feeds</h1>
+  show(`<h1>Studie zur Nutzung von Kurzvideo-Feeds</h1>
   <p>Du siehst gleich einen Videofeed im mobilen Hochformat und beantwortest davor und danach einige Fragen. Insgesamt dauert es etwa 15 Minuten.</p>
   <p class="muted">Deine Daten werden anonym gespeichert. Du kannst jederzeit abbrechen, indem du das Fenster schließt.</p>
   <form id="f">
     <label class="check"><input type="checkbox" required><span>Ich bin mindestens 18 Jahre alt und nehme freiwillig teil.</span></label>
     <button class="primary">Weiter</button>
-  </form>\`);
+  </form>`);
   const f = document.getElementById("f");
   f.onsubmit = e => { e.preventDefault(); pre(); };
 }
 
 function pre() {
-  show(\`<h1>Zuerst einige Fragen zu dir</h1>
+  show(`<h1>Zuerst einige Fragen zu dir</h1>
   <form id="f">
   <label class="f">Alter</label><input type="number" name="age" min="18" max="99" inputmode="numeric" required>
   <label class="f">Geschlecht</label><select name="gender" required><option value="">bitte wählen</option><option>weiblich</option><option>männlich</option><option>divers</option><option>keine Angabe</option></select>
   <label class="f">Wie oft nutzt du TikTok, Instagram Reels oder YouTube Shorts?</label>
   <select name="usage" required><option value="">bitte wählen</option><option value="0">nie</option><option value="1">seltener als wöchentlich</option><option value="2">mehrmals pro Woche</option><option value="3">täglich, unter 1 h</option><option value="4">täglich, 1 bis 2 h</option><option value="5">täglich, über 2 h</option></select>
-  \${likert("pre_agency","Ich habe beim Scrollen durch Kurzvideos normalerweise das Gefühl, selbst zu entscheiden, wann ich aufhöre.")}
-  <button class="primary">Weiter</button></form>\`);
+  ${likert("pre_agency","Ich habe beim Scrollen durch Kurzvideos normalerweise das Gefühl, selbst zu entscheiden, wann ich aufhöre.")}
+  <button class="primary">Weiter</button></form>`);
   const f = document.getElementById("f");
   f.onsubmit = e => { e.preventDefault(); S.pre = formData(f); send(false); instructions(); };
 }
 
 function instructions() {
-  show(\`<h1>Gleich geht es los</h1>
+  show(`<h1>Gleich geht es los</h1>
   <p>Schau dir den Feed an, so wie du es zu Hause tun würdest. Wische nach oben oder unten (oder nutze Mausrad und Pfeiltasten), um zum nächsten Video zu wechseln.</p>
   <p class="muted">Der Feed endet automatisch. Bitte schalte Benachrichtigungen aus und blende Uhren auf deinem Gerät aus. Ton an ist in Ordnung.</p>
   <button class="primary" id="go">Feed starten</button>
-  <div id="err"></div>\`);
+  <div id="err"></div>`);
   document.getElementById("go").onclick = startFeed;
 }
 
@@ -441,14 +419,14 @@ function startFeed() {
   if (!(window.YT && YT.Player)) return setTimeout(startFeed, 250);
 
   document.body.classList.add("feeding");
-  app.innerHTML = \`<div class="stage"><div class="phone-wrap">
+  app.innerHTML = `<div class="stage"><div class="phone-wrap">
     <div id="feed"></div>
     <div class="scrim-top"></div>
     <div class="scrim-bottom"></div>
-    \${cond === "counter" ? '<div id="counter" aria-live="polite">Videos gesehen:<b id="n">0</b></div>' : ""}
+    ${cond === "counter" ? '<div id="counter" aria-live="polite">Videos gesehen:<b id="n">0</b></div>' : ""}
     <button id="sound-btn" type="button" aria-label="Ton umschalten"></button>
     <div id="swipe-hint">Nach oben wischen</div>
-  </div></div>\`;
+  </div></div>`;
 
   const feed = document.getElementById("feed");
   const soundBtn = document.getElementById("sound-btn");
@@ -479,7 +457,6 @@ function startFeed() {
     if (muted && p.mute) p.mute();
     else if (!muted && p.unMute) p.unMute();
     p.playVideo();
-    // Fallback für mobile Browser, die Autoplay mit Ton blockieren: stumm starten
     setTimeout(() => {
       if (!feeding || !p.getPlayerState) return;
       const st = p.getPlayerState();
@@ -592,24 +569,24 @@ function startFeed() {
 
 /* ============ Nachher-Fragen ============ */
 function post() {
-  show(\`<h1>Fragen zum Feed</h1>
+  show(`<h1>Fragen zum Feed</h1>
   <form id="f">
   <label class="f">Wie lange hast du den Feed ungefähr angesehen?</label>
   <div class="row"><input type="number" name="est_min" min="0" max="120" inputmode="numeric" required> <span>Minuten</span> <input type="number" name="est_sec" min="0" max="59" value="0" inputmode="numeric" required> <span>Sekunden</span></div>
   <label class="f">Wie viele Videos hast du ungefähr gesehen?</label><input type="number" name="est_videos" min="0" max="999" inputmode="numeric" required>
-  \${likert("agency1","Ich hatte das Gefühl, selbst zu bestimmen, was ich als Nächstes sehe.")}
-  \${likert("agency2","Ich hätte jederzeit aufhören können, wenn ich gewollt hätte.")}
-  \${likert("agency3","Ich hatte die Kontrolle darüber, wie viel ich gesehen habe.")}
-  \${likert("agency4","Ich habe bewusst entschieden, weiterzuscrollen.")}
-  \${likert("sat1","Die Oberfläche war angenehm zu benutzen.")}
-  \${likert("sat2","Ich würde diese Oberfläche gern wieder benutzen.")}
-  \${likert("frus1","Ich war während der Nutzung frustriert.")}
-  \${likert("frus2","Die Oberfläche hat mich gestört.")}
+  ${likert("agency1","Ich hatte das Gefühl, selbst zu bestimmen, was ich als Nächstes sehe.")}
+  ${likert("agency2","Ich hätte jederzeit aufhören können, wenn ich gewollt hätte.")}
+  ${likert("agency3","Ich hatte die Kontrolle darüber, wie viel ich gesehen habe.")}
+  ${likert("agency4","Ich habe bewusst entschieden, weiterzuscrollen.")}
+  ${likert("sat1","Die Oberfläche war angenehm zu benutzen.")}
+  ${likert("sat2","Ich würde diese Oberfläche gern wieder benutzen.")}
+  ${likert("frus1","Ich war während der Nutzung frustriert.")}
+  ${likert("frus2","Die Oberfläche hat mich gestört.")}
   <label class="f">Ist dir etwas Besonderes an der Oberfläche aufgefallen? Wenn ja, was?</label><textarea name="noticed" rows="3"></textarea>
   <label class="f">Hast du eine Anzeige mit der Anzahl gesehener Videos bemerkt?</label>
   <select name="saw_counter" required><option value="">bitte wählen</option><option>ja</option><option>nein</option><option>unsicher</option></select>
   <label class="f">Sonstige Anmerkungen (optional)</label><textarea name="comment" rows="3"></textarea>
-  <button class="primary">Abschicken</button></form>\`);
+  <button class="primary">Abschicken</button></form>`);
   const f = document.getElementById("f");
   f.onsubmit = e => { e.preventDefault(); S.post = formData(f); submit(); };
 }
@@ -625,13 +602,12 @@ function submit() {
   });
   send(true);
   const blob = URL.createObjectURL(new Blob([JSON.stringify({ code:S.id, cond:S.cond, pre:S.pre, post:S.post, meta:S.meta, events:EV }, null, 2)], { type:"application/json" }));
-  show(\`<h1>Danke für deine Teilnahme!</h1><p>Deine Antworten wurden gespeichert. Du kannst das Fenster jetzt schließen.</p>
-  <p>Dein anonymer Code: <b>\${S.id}</b></p>
-  <p class="muted">Nur falls die Forschenden es verlangen: <a href="\${blob}" download="daten_\${S.id}.json" style="color:#fff">Backup herunterladen</a></p>\`);
+  show(`<h1>Danke für deine Teilnahme!</h1><p>Deine Antworten wurden gespeichert. Du kannst das Fenster jetzt schließen.</p>
+  <p>Dein anonymer Code: <b>${S.id}</b></p>
+  <p class="muted">Nur falls die Forschenden es verlangen: <a href="${blob}" download="daten_${S.id}.json" style="color:#fff">Backup herunterladen</a></p>`);
 }
 
 intro();
 </script>
 </body>
-</html>`;
-}
+</html>
