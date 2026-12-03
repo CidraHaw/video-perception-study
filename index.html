@@ -340,13 +340,21 @@
 <script>
 /* ============ EINSTELLUNGEN ============ */
 const CFG = {
-  URL: "https://script.google.com/macros/s/AKfycbwLgHbKMupz7M7koc4Vh6jUosSYhPnL_-nk2yh8Vxc_a57Cpcauh0SAoPZ4uGduWlvE/exec",
+  URL: "https://script.google.com/macros/s/AKfycbwLgHbKMupz7M7koc4Vh6jUosSYhPnL_-nk2yh8Vxc_a57Cpcauh0SAoPZ4uGduWlvE/exec",   // /exec-URL der Apps-Script-Web-App
   SESSION_SECONDS: 480,          // Feed-Dauer, für beide Gruppen gleich
   COUNT_MS: 3000,                // Video zählt erst, wenn es >= 3 s im Fokus war
-  VIDEOS: [                      // YouTube-Shorts-IDs
-    "3kYy-3TJOGs", "Oy9Nj6o5PJc", "uEAI7r5OGto", "AT3mfKPF5CY",
-    "Oy9Nj6o5PJc", "uEAI7r5OGto", "AT3mfKPF5CY",
-    "mw9cpVerHpo", "mOwln44Vk9o", "HFwY1IjO-IE", "Uk91gY5efDo"
+  VIDEOS: [                      // YouTube-Shorts-IDs (nur der Teil nach /shorts/), mind. 40 Stück
+    "3kYy-3TJOGs",
+    "Oy9Nj6o5PJc",
+    "uEAI7r5OGto",
+    "AT3mfKPF5CY",
+    "Oy9Nj6o5PJc",
+    "uEAI7r5OGto",
+    "AT3mfKPF5CY",
+    "mw9cpVerHpo",
+    "mOwln44Vk9o",
+    "HFwY1IjO-IE",
+    "Uk91gY5efDo"
   ]
 };
 /* Links: .../index.html?c=control   oder   .../index.html?c=counter
@@ -457,6 +465,7 @@ function startFeed() {
     if (muted && p.mute) p.mute();
     else if (!muted && p.unMute) p.unMute();
     p.playVideo();
+    // Fallback für mobile Browser, die Autoplay mit Ton blockieren: stumm starten
     setTimeout(() => {
       if (!feeding || !p.getPlayerState) return;
       const st = p.getPlayerState();
