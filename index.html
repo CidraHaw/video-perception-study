@@ -370,7 +370,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) S.hid
 
 /* Sendet {code, cond, final, pre, post, meta, events}; events nur die seit dem letzten Senden neuen */
 function send(final) {
-  if (!CFG.URL || CFG.URL.indexOf("https://script.google.com/macros/s/AKfycbwAnnP_dTS6V0JUQiQSyzPD3snNKqdpwJXHCqGpiEWwchkTCSYKBqCbcBoPBHoou-wq/exec") === 0) return;
+  if (!CFG.URL || CFG.URL.indexOf("HIER_") === 0) return;
   const start = sent, events = EV.slice(sent); sent = EV.length;
   fetch(CFG.URL, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain" },
     body: JSON.stringify({ code:S.id, cond:S.cond, final, pre:S.pre, post:S.post, meta:S.meta, events }) })
